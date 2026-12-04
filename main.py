@@ -8,14 +8,19 @@ def nm(s):
     return [w for w in ws(s) if w != "I" and w[0].isupper()]
 d = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
 o = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-try:
-    f = sorted(x for x in os.listdir(d) if x.endswith(".in"))[0]
-    i = f[:-3]
-    with open(os.path.join(d, f), encoding="utf-8") as h:
+if len(sys.argv) > 1:
+    i = os.path.basename(sys.argv[1])[:-3]
+    with open(sys.argv[1], encoding="utf-8") as h:
         s = h.read()
-except Exception:
-    i = "out"
-    s = sys.stdin.read()
+else:
+    try:
+        f = sorted(x for x in os.listdir(d) if x.endswith(".in"))[0]
+        i = f[:-3]
+        with open(os.path.join(d, f), encoding="utf-8") as h:
+            s = h.read()
+    except Exception:
+        i = "out"
+        s = sys.stdin.read()
 c = json.loads(s)
 mw = {w.lower() for w in ws(c["message"]) if len(w) >= 3}
 ul = [h[6:] for h in c["history"] if h.startswith("user: ")]

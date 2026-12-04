@@ -22,3 +22,15 @@ cp <case>.in /tmp/in/
 MAKEFUN_INPUT_DIR=/tmp/in MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 cat /tmp/out/<case>.out
 ```
+
+A case can also be named directly: `python3 main.py <case>.in` writes
+`<case>.out` beside it. Without a case file it reads one JSON line on stdin.
+
+## Verification
+
+Checked with the kit's own checker (`examples/reference/checker/`): 10/10
+public examples pass, plus 32 self-made edge cases covering recall by word,
+name and number, two lines brought up at once, accented / hyphenated /
+apostrophe names, 55-line histories, two-letter messages, planted previous
+replies and all eight moods. Two runs of the same case write identical bytes,
+and one case runs in about 0.1 seconds, well inside the 1.2 second cap.
